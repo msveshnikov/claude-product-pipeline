@@ -1,10 +1,16 @@
 import __PACKAGE__.ui.*
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.ImageComposeScene
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toComposeImageBitmap
 import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.font.FontFamily
@@ -12,6 +18,7 @@ import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.platform.Font
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
 import org.jetbrains.skia.EncodedImageFormat
 import java.io.File
 import org.jetbrains.skia.Image as SkiaImage
@@ -75,11 +82,17 @@ fun main(args: Array<String>) {
         shot("premium$suffix", language) { app(state(language).copy(screen = Screen.PREMIUM)) }
         shot("account$suffix", language, height = 2600) { app(state(language).copy(screen = Screen.ACCOUNT)) }
         shot("auth$suffix", language, height = 2200) { app(state(language).copy(signedIn = false)) }
+        shot("dark$suffix", language, dark = true) { app(state(language)) }
+        shot("working$suffix", language) { app(state(language).copy(working = true)) }
+        shot("editor$suffix", language) {
+            Box(Modifier.fillMaxSize()) {
+                app(state(language))
+                Box(Modifier.fillMaxSize().background(Color(0x66000000)))
+                Box(Modifier.align(Alignment.BottomCenter).clip(RoundedCornerShape(28.dp, 28.dp))) { ItemEditor(SAMPLES.getValue(language)[0], {}, {}) }
+            }
+        }
     }
-    shot("dark", dark = true) { app(state()) }
-    shot("working") { app(state().copy(working = true)) }
     shot("fresh", until = 260) { app(state().copy(fresh = "1")) }
     shot("empty") { app(state().copy(items = emptyList())) }
     shot("message") { app(state().copy(message = Strings("en").errFreeLimit.fill("full" to 30))) }
-    shot("editor", height = 1500) { ItemEditor(SAMPLES.getValue("en")[0], {}, {}) }
 }

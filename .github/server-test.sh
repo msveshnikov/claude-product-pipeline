@@ -85,8 +85,10 @@ query prometheus/api/v1/query 'node_memory_MemAvailable_bytes' | jq -e '.data.re
 for _ in {1..20}; do query loki/loki/api/v1/query_range '{project="tidy", service="app"}' | jq -e '.data.result | length > 0' >/dev/null && break; sleep 3; done
 query loki/loki/api/v1/query_range '{project="tidy", service="app"}' | jq -e '.data.result | length > 0'
 sleep 65
-curl -fsS -u "admin:$password" http://127.0.0.1:3001/api/prometheus/grafana/api/v1/rules | jq -r '.data.groups[].rules[] | "\(.name): \(.state) \(.health) \(.lastError // "")"' | tee /tmp/rules
-if grep -Ei ' error|firing' /tmp/rules; then exit 1; fi
+curl -fsS -u "admin:$password" http://127.0.0.1:3001/api/prometheus/grafana/api/v1/rules > /tmp/rules.json
+df -h / # The disk of the test machine may really be almost full: "pending" is right then
+jq -r '.data.groups[].rules[] | "\(.name): \(.state) \(.health) \(.lastError // "")"' /tmp/rules.json
+jq -e '[.data.groups[].rules[]] | length > 5 and all(.health == "ok" and .state != "firing")' /tmp/rules.json
 say "nothing but ssh, 80 and 443 listens to the world"
 sudo ss -ltnpH | awk '{print $4, $6}' | grep -Ev '^(127\.|\[::1\])' || true
 if sudo ss -ltnH | awk '{print $4}' | grep -E '^(0\.0\.0\.0|\*|\[::\]):(8100|3000|3001|9090|3100|27017)$'; then exit 1; fi

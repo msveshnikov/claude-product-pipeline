@@ -1,7 +1,7 @@
 {
     "languages": { "en": "English", "es": "Español", "ru": "Русский" },
     "strings": {
-        "tagline": ["Say it. Snap it. Done.", "Dilo. Fotografíalo. Listo.", "Скажи. Сними. Готово."],
+        "tagline": ["Say\u00a0it. Snap\u00a0it. Done.", "Dilo. Fotografíalo. Listo.", "Скажи. Сними. Готово."],
         "pitch": ["Type a line or take a photo, and it becomes a tidy entry on your phone and on the web.", "Escribe una línea o haz una foto y se convierte en una entrada ordenada en el móvil y en la web.", "Напишите строчку или сделайте фото, и получится аккуратная запись на телефоне и на сайте."],
         "start": ["Start for free", "Empezar gratis", "Начать бесплатно"],
         "download": ["Android app", "App para Android", "Приложение для Android"],
@@ -42,7 +42,7 @@
         "delete": ["Delete", "Eliminar", "Удалить"],
         "cancel": ["Cancel", "Cancelar", "Отмена"],
         "left": ["Smart entries left today: {n}", "Entradas inteligentes para hoy: {n}", "Умных записей на сегодня: {n}"],
-        "trialLeft": ["Trial: {n} days left", "Prueba: quedan {n} días", "Пробный период: осталось дней: {n}"],
+        "trialLeft": ["Trial: {n} days left", "Prueba: quedan {n} días", "Пробный период: осталось дней:\u00a0{n}"],
         "planFree": ["Free plan", "Plan gratuito", "Бесплатный план"],
         "planPremium": ["Premium", "Premium", "Премиум"],
         "premiumTitle": ["Without counting", "Sin contar", "Без счёта"],

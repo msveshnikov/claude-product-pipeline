@@ -12,13 +12,13 @@ export default {
     music: null,
     scenes: [
         { kind: 'hook', from: 0, title: 'How many things did you forget this week?' },
-        { kind: 'count', from: 3, title: 'You write down only some of them', to: 7, unit: 'forgotten things' },
-        { kind: 'hook', from: 6, title: 'Forms are boring.', then: { at: 7.5, title: 'So just say it.' } },
-        { kind: 'type', from: 9, title: 'One line is enough', text: 'dentist on friday at 3, bring the x-ray', result: { emoji: '🦷', title: 'Dentist, Friday 15:00', note: 'Bring the X-ray', tags: '#health' } },
-        { kind: 'phone', from: 16, title: 'It is already on your phone', image: 'app-home.png', tap: [540, 930] },
-        { kind: 'list', from: 21, title: 'Works for anything', items: ['🧾 Receipts', '🎁 Gift ideas', '🔧 Repairs', '🍝 Recipes', '📚 Books'] },
-        { kind: 'duo', from: 26, title: 'Phone and web, one list', image: 'app-home.png', wide: 'web-home.png' },
-        { kind: 'phone', from: 31, title: 'At night it is dark', image: 'app-dark.png' },
+        { kind: 'hook', from: 3, title: 'Forms are boring.', then: { at: 4.5, title: 'So just say it.' } },
+        { kind: 'type', from: 6, title: 'One line is enough', text: 'dentist on friday at 3, bring the x-ray', result: { emoji: '🦷', title: 'Dentist, Friday 15:00', note: 'Bring the X-ray', tags: '#health' } },
+        { kind: 'phone', from: 13, title: 'It is already on your phone', image: 'app-home.png', tap: [540, 930] },
+        { kind: 'list', from: 18, title: 'Works for anything', items: ['🧾 Receipts', '🎁 Gift ideas', '🔧 Repairs', '🍝 Recipes', '📚 Books'] },
+        { kind: 'duo', from: 23, title: 'Phone and web, one list', image: 'app-home.png', wide: 'web-home.png' },
+        { kind: 'phone', from: 28, title: 'At night it is dark', image: 'app-dark.png' },
+        { kind: 'count', from: 32, title: 'Free every day', to: 3, unit: 'smart entries' }, // Only a number that is true of the product
         { kind: 'end', from: 35, title: 'Say it.\nSnap it. Done.', small: 'Free to start' }
     ]
 };

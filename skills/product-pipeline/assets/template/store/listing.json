@@ -3,7 +3,7 @@
         "title": "__APP_NAME__",
         "short": "Say it or snap it: a tidy entry appears on your phone and on the web.",
         "full": "__APP_NAME__ writes things down for you.\n\nType a line the way you speak, or take a photo of a receipt, a label or a whiteboard. The title, the details, the tags and a fitting picture are filled in for you.\n\n• No forms: one line is enough\n• Photos become text you can use\n• Share a text or a picture from any other app\n• The same list on the phone and at __DOMAIN__\n• A calm dark theme\n• Your data can be downloaded or deleted at any time\n\nThe first week is free and complete. After that you keep a few smart entries a day for free, or subscribe for more. The subscription renews automatically and can be cancelled at any time in Google Play.",
-        "captions": { "home": "Say it. Snap it. Done.", "working": "Sorted in seconds", "editor": "Everything can be changed", "dark": "Easy on the eyes", "account": "Your data is yours" }
+        "captions": { "home": "Say\u00a0it. Snap\u00a0it. Done.", "working": "Sorted in seconds", "editor": "Everything can be changed", "dark": "Easy on the eyes", "account": "Your data is yours" }
     },
     "es-ES": {
         "title": "__APP_NAME__",
@@ -15,6 +15,6 @@
         "title": "__APP_NAME__",
         "short": "Скажите или сфотографируйте: готовая запись на телефоне и на сайте.",
         "full": "__APP_NAME__ записывает за вас.\n\nНапишите строчку, как говорите, или снимите чек, этикетку, доску с заметками. Название, подробности, метки и подходящая картинка заполнятся сами.\n\n• Без форм: хватит одной строчки\n• Фото превращается в текст\n• Поделитесь текстом или картинкой из любого приложения\n• Один список на телефоне и на __DOMAIN__\n• Спокойная тёмная тема\n• Данные можно скачать или удалить в любой момент\n\nПервая неделя бесплатная и полная. Потом остаётся несколько умных записей в день бесплатно или подписка, где их больше. Подписка продлевается автоматически, отменить её можно в любой момент в Google Play.",
-        "captions": { "home": "Скажи. Сними. Готово.", "working": "Разберёт за секунды", "editor": "Всё можно поправить", "dark": "Бережёт глаза", "account": "Ваши данные — ваши" }
+        "captions": { "home": "Скажи. Сними. Готово.", "working": "Разберёт за секунды", "editor": "Всё можно поправить", "dark": "Бережёт глаза", "account": "Ваши данные\u00a0— ваши" }
     }
 }

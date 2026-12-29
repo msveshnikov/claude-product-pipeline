@@ -38,7 +38,7 @@ const STYLE = `
 body { width: 100vw; height: 100vh; overflow: hidden; position: relative; color: #fff; font-family: Body;
   background: radial-gradient(circle at 85% 95%, ${heroBottom}, transparent 60%), linear-gradient(150deg, ${heroTop}, ${heroMid}) }
 h1 { font-family: Display; font-weight: 800; letter-spacing: -.02em; line-height: 1.14; text-wrap: balance }
-.phone { position: absolute; border-style: solid; border-color: #0d0820; overflow: hidden; box-shadow: 0 40px 90px #0008 }
+.phone { position: absolute; background: #0d0820; border-style: solid; border-color: #0d0820; overflow: hidden; box-shadow: 0 40px 90px #0008 }
 .phone img { display: block; width: 100% }`;
 const chrome = await openChrome(1080, 1920);
 const draw = async (width, height, body, path) => {
