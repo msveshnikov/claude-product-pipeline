@@ -25,20 +25,20 @@ private fun family(name: String, vararg weights: Int) = FontFamily(weights.map {
 private val SAMPLES = mapOf(
     "en" to listOf(
         Item("1", "Dentist, Friday 15:00", "Bring the X-ray. Ask about the lower left tooth.", "🦷", listOf("health")),
-        Item("2", "Birthday gift for Anna", "Ceramic mug set, she liked the blue one.", "🎁", listOf("family", "ideas")),
+        Item("2", "Birthday gift for Mum", "Ceramic mug set, she liked the blue one.", "🎁", listOf("family", "ideas")),
         Item("3", "Receipt: hardware store", "Paint, two brushes, tape. 42.80 in total.", "🧾", listOf("home", "money")),
         Item("4", "Book: Thinking in Systems", "Recommended by Mark.", "📚", listOf("reading"), done = true),
         Item("5", "Lemon pasta", "Garlic, zest of one lemon, a spoon of cream at the end.", "🍋", listOf("recipes")),
     ),
     "es" to listOf(
         Item("1", "Dentista, viernes 15:00", "Llevar la radiografía. Preguntar por la muela de abajo.", "🦷", listOf("salud")),
-        Item("2", "Regalo de cumpleaños para Ana", "Juego de tazas de cerámica, le gustó la azul.", "🎁", listOf("familia", "ideas")),
+        Item("2", "Regalo de cumpleaños para mamá", "Juego de tazas de cerámica, le gustó la azul.", "🎁", listOf("familia", "ideas")),
         Item("3", "Recibo: ferretería", "Pintura, dos brochas, cinta. 42,80 en total.", "🧾", listOf("casa", "dinero")),
         Item("4", "Libro: Pensar en sistemas", "Lo recomienda Marcos.", "📚", listOf("lectura"), done = true),
     ),
     "ru" to listOf(
         Item("1", "Стоматолог, пятница 15:00", "Взять снимок. Спросить про нижний левый зуб.", "🦷", listOf("здоровье")),
-        Item("2", "Подарок Анне на день рождения", "Набор керамических кружек, ей понравилась синяя.", "🎁", listOf("семья", "идеи")),
+        Item("2", "Подарок маме на день рождения", "Набор керамических кружек, ей понравилась синяя.", "🎁", listOf("семья", "идеи")),
         Item("3", "Чек: строительный магазин", "Краска, две кисти, скотч. Всего 42,80.", "🧾", listOf("дом", "деньги")),
         Item("4", "Книга «Азбука системного мышления»", "Посоветовал Марк.", "📚", listOf("чтение"), done = true),
     ),
