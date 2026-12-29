@@ -56,7 +56,7 @@
         return (t, from, to = 1e9) => {
             const gone = part(t, to - 0.15, 0.15);
             const words = h1.querySelectorAll('span');
-            h1.style.visibility = t >= from && t < to ? 'visible' : 'hidden';
+            h1.style.visibility = t >= from && t < to ? 'inherit' : 'hidden'; // "visible" would show it even in a hidden scene
             words.forEach((word, i) => {
                 // The very first words are there from frame 0: nobody waits for an animation.
                 const k = from === 0 ? 1 : clamp((t - from - i * 0.06) / 0.3);
