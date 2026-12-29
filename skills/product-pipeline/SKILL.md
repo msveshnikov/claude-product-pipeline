@@ -1,15 +1,7 @@
 ---
 name: product-pipeline
 description: >-
-  Takes any business product or SaaS from an idea to real users: a website and a native Android app (Kotlin, Compose) that share one account, backend and design,
-  with sign-in, payments (Stripe, Google Play), optional AI, MongoDB in Docker, deploy to any VPS over SSH through GitHub Actions, HTTPS, backups, monitoring
-  (Grafana, Loki, Prometheus), analytics, Google Play publication and vertical promo videos for YouTube Shorts, Instagram, Threads and TikTok.
-  Made for people who are not programmers: Claude does the work, the person pays, creates accounts and decides. Use it whenever somebody wants to
-  build, launch, deploy, monetise, monitor, publish or promote an app, service, startup, MVP or side project, has "an idea for an app", owns a VPS and
-  wants something running on it, or continues a project made with this skill, even if they name only one of these steps. Not for games.
-  Triggers: "build me an app", "make a SaaS", "launch my product", "deploy to my VPS", "add payments", "set up Grafana", "publish on Google Play",
-  "make a promo video", "promote my app", «сделай приложение», «хочу свой продукт», «сделай сайт и приложение», «сделай SaaS», «есть идея приложения»,
-  «задеплой на мой сервер», «подключи оплату», «настрой мониторинг», «опубликуй в Google Play», «сделай промо-ролик», «продвинь приложение».
+  Takes any business app or SaaS from an idea to real users: website plus native Android app (Kotlin, Compose) with one account, sign-in, payments (Stripe, Google Play), optional AI, MongoDB in Docker, deploy to any VPS by SSH and GitHub Actions, backups, monitoring (Grafana, Loki), analytics, Google Play publication, vertical promo videos for Shorts, Instagram, Threads, TikTok. For people who do not program: Claude does the work, the person pays and decides. Use it whenever somebody wants to build, launch, deploy, monetise, monitor, publish or promote an app, service, startup or MVP, has an app idea, owns a VPS, or continues a project made with it, even for one of these steps. Not for games. Triggers: "build me an app", "make a SaaS", "deploy to my VPS", "add payments", "publish on Google Play", "promo video", «сделай приложение», «сделай сайт и приложение», «есть идея приложения», «задеплой на мой сервер», «настрой мониторинг», «опубликуй в Google Play», «сделай промо-ролик».
 ---
 
 # Product pipeline

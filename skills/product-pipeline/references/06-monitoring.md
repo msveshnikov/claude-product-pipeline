@@ -8,7 +8,7 @@ bash ops/monitoring/setup.sh tidy owner@example.com
 
 One Grafana for the whole server, in `/opt/apps/monitoring`; for a second product run the script of that product, it adds itself. Alarm letters go through the product's SMTP settings, so do letters first or run it again afterwards.
 
-It is not reachable from the internet. The person opens it with `ssh -L 3001:127.0.0.1:3001 tidy` and `http://localhost:3001`, user `admin`; the password is in `/opt/apps/monitoring/.env`, they read it in their own terminal. Explain the dashboard once: is it running, how many people, how many active, what fails, what is written in the logs.
+It is not reachable from the internet. The person opens it with `ssh -L 3001:127.0.0.1:3001 tidy` and `http://localhost:3001`, user `admin`; the password is in `/opt/apps/monitoring/grafana.env`, they read it in their own terminal. Explain the dashboard once: is it running, how many people, how many active, what fails, what is written in the logs.
 
 - **Prometheus** reads numbers from the app (`server/metrics.js`) and the machine, **Loki** keeps the logs for 30 days, **Alloy** collects them, **Grafana** shows and warns.
 - Alarms: the app does not answer, many errors, AI fails, disk or memory almost full, no fresh backup.

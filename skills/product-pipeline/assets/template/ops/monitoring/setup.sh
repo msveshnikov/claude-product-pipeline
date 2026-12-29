@@ -12,8 +12,8 @@ ssh "$server" "$sudo bash -s" -- "$home" "$email" <<'REMOTE'
 set -euo pipefail
 cd "$1"; umask 077
 chmod -R a+rX prometheus loki alloy grafana dashboards targets
-password=$(sed -n 's/^GF_SECURITY_ADMIN_PASSWORD=//p' .env 2>/dev/null || true)
-install -m 600 /dev/null .env.new
+password=$(sed -n 's/^GF_SECURITY_ADMIN_PASSWORD=//p' grafana.env 2>/dev/null || true)
+install -m 600 /dev/null grafana.env.new
 app() { sed -n "s/^$1=//p" /opt/apps/__SLUG__/.env | tail -1; }
 {
     echo "GF_SECURITY_ADMIN_PASSWORD=${password:-$(openssl rand -hex 16)}"
@@ -25,10 +25,10 @@ app() { sed -n "s/^$1=//p" /opt/apps/__SLUG__/.env | tail -1; }
         echo "GF_SMTP_PASSWORD=$(app SMTP_PASSWORD)"
         echo "GF_SMTP_FROM_ADDRESS=$(app MAIL_FROM | sed -E 's/.*<(.*)>.*/\1/')"
     fi
-} > .env.new
-mv .env.new .env
+} > grafana.env.new
+mv grafana.env.new grafana.env
 docker compose up -d --remove-orphans
 docker compose restart grafana prometheus >/dev/null
 echo "Grafana: ssh -L 3001:127.0.0.1:3001 SERVER, http://localhost:3001, user admin."
-echo "The password is in $1/.env (GF_SECURITY_ADMIN_PASSWORD): the owner reads it in their own terminal."
+echo "The password is in $1/grafana.env (GF_SECURITY_ADMIN_PASSWORD): the owner reads it in their own terminal."
 REMOTE

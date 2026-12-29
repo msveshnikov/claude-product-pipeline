@@ -1,6 +1,6 @@
 // Writes grafana/provisioning/alerting/all.yml (JSON is valid YAML): bun ops/monitoring/alerts.mjs
 // "$" is a plain "$": Grafana replaces $NAME in these files with environment variables.
-// The rules cover every app on the server. Letters go to ALERT_EMAIL from /opt/apps/monitoring/.env.
+// The rules cover every app on the server. Letters go to ALERT_EMAIL from /opt/apps/monitoring/grafana.env.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 

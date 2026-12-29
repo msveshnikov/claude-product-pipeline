@@ -4,7 +4,7 @@ name: monitoring
 services:
     grafana:
         image: grafana/grafana:13.4.1
-        env_file: [{ path: .env, format: raw }]
+        env_file: [{ path: grafana.env, format: raw }] # Not ".env": Compose would read that itself and stumble over a "$" in a password
         environment:
             GF_ANALYTICS_REPORTING_ENABLED: 'false'
             GF_USERS_ALLOW_SIGN_UP: 'false'
