@@ -19,6 +19,10 @@ It does not start from an empty page. Inside is a complete, tested product that 
 | **Store** | Texts, checks and pictures for Google Play, a guide through its forms |
 | **Promo** | Vertical videos from real screens, with sound, for YouTube Shorts, Instagram, Threads, TikTok |
 
+![Screens of the sample product](docs/sample.jpg)
+
+*The sample product the skill starts from. Yours gets its own idea, name, colours and screens.*
+
 ## Install
 
 1. Install [Claude Code](https://claude.com/claude-code) (the desktop app is the easiest) and sign in.
