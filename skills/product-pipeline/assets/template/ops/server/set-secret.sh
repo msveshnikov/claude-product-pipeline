@@ -14,8 +14,10 @@ put() {
     [[ $1 =~ ^[A-Z][A-Z0-9_]*$ ]] || { echo "Not a name: $1"; exit 2; }
     [[ -n $2 ]] || { echo "$1 is empty, nothing changed"; exit 1; }
     cp -p .env .env.backup
+    install -m 600 /dev/null .env.new # Not only umask: a folder can have default rights of its own
+    chown --reference=.env .env.new
     { grep -v "^$1=" .env.backup || true; printf '%s=%s\n' "$1" "$2"; } > .env.new
-    chown --reference=.env .env.new; mv .env.new .env
+    mv .env.new .env
     echo "$1 saved"
 }
 if [[ ${1:-} == --file ]]; then

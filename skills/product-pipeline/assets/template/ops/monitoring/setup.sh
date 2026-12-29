@@ -13,6 +13,7 @@ set -euo pipefail
 cd "$1"; umask 077
 chmod -R a+rX prometheus loki alloy grafana dashboards targets
 password=$(sed -n 's/^GF_SECURITY_ADMIN_PASSWORD=//p' .env 2>/dev/null || true)
+install -m 600 /dev/null .env.new
 app() { sed -n "s/^$1=//p" /opt/apps/__SLUG__/.env | tail -1; }
 {
     echo "GF_SECURITY_ADMIN_PASSWORD=${password:-$(openssl rand -hex 16)}"

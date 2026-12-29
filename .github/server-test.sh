@@ -66,6 +66,7 @@ sleep 1; sudo -u deploy $home/restore.sh replace "$file" | grep -E '^items 1'
 say "monitoring"
 printf '#!/bin/bash\nshift; exec bash -c "$*"\n' | sudo tee /usr/local/bin/ssh >/dev/null; sudo chmod +x /usr/local/bin/ssh; hash -r
 bash ops/monitoring/setup.sh here owner@example.com
+same "$(sudo stat -c %a /opt/apps/monitoring/.env)" 600
 password=$(sudo sed -n 's/^GF_SECURITY_ADMIN_PASSWORD=//p' /opt/apps/monitoring/.env)
 grafana() { curl -fsS -u "admin:$password" "http://127.0.0.1:3001/api/$1"; }
 for _ in {1..40}; do grafana health >/dev/null 2>&1 && break; sleep 2; done

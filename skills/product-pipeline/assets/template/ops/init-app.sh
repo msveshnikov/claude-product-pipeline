@@ -11,8 +11,8 @@ install -d -o deploy -g deploy -m 700 "$home/backups"
 install -d -m 755 "/var/www/$slug"
 install -o deploy -g deploy -m 750 "$from"/*.sh "$home/"
 if [[ ! -e $home/.env ]]; then
-    (umask 077; echo "JWT_SECRET=$(openssl rand -hex 32)" > "$home/.env")
-    chown deploy:deploy "$home/.env"
+    install -o deploy -g deploy -m 600 /dev/null "$home/.env"
+    echo "JWT_SECRET=$(openssl rand -hex 32)" > "$home/.env"
 fi
 
 # One key for one app, and it can start nothing but deploy.sh.
