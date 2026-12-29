@@ -3,9 +3,10 @@ on:
     push:
         branches: [main]
         paths-ignore: ['**.md', 'android/**', 'ops/**', 'promo/**', 'store/**', '.github/workflows/android.yml']
+    pull_request: # Only the tests
     workflow_dispatch:
 
-concurrency: { group: deploy }
+concurrency: { group: "deploy-${{ github.event_name == 'pull_request' && github.ref || 'main' }}" }
 permissions: { contents: read, packages: write }
 
 jobs:
@@ -25,6 +26,7 @@ jobs:
 
     deploy:
         needs: test
+        if: github.event_name != 'pull_request'
         # The runner has the processor of the server: ubuntu-latest (x86) or ubuntu-24.04-arm. Set by ops/setup.sh.
         runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
         steps:

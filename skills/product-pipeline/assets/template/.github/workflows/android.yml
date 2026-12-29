@@ -17,5 +17,16 @@ jobs:
               working-directory: android
             - run: ./gradlew :preview:shots
               working-directory: android
+            # For computers too weak to build: ops/android-key.sh gives GitHub the signing key, then every run also makes the files for the store.
+            - name: Release
+              env:
+                  KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
+                  PROPERTIES: ${{ secrets.ANDROID_KEYSTORE_PROPERTIES }}
+              if: env.KEYSTORE != ''
+              run: |
+                  (umask 077; base64 -d <<< "$KEYSTORE" > release.p12; printf '%s\n' "$PROPERTIES" > keystore.properties)
+                  ./gradlew :app:bundleRelease :app:assembleRelease
+                  rm release.p12 keystore.properties
+              working-directory: android
             - uses: actions/upload-artifact@v7
-              with: { name: app-and-screens, path: "android/app/build/outputs/apk/debug/*.apk\nandroid/shots/*.png" }
+              with: { name: app-and-screens, path: "android/app/build/outputs/apk/**/*.apk\nandroid/app/build/outputs/bundle/release/*.aab\nandroid/shots/*.png" }

@@ -12,7 +12,7 @@
     /* The bottom 400 px and the right 130 px are covered by buttons and captions of TikTok, Shorts and Reels. */
     h1 { position: absolute; left: 70px; right: 70px; top: 230px; font: 800 92px/1.16 Display; letter-spacing: -2px; color: #fff; text-align: center; text-wrap: balance; }
     h1 span { display: inline-block; white-space: pre; }
-    .middle h1 { top: 620px; font-size: 112px; }
+    .middle h1 { top: 620px; font-size: 104px; }
     .phone { position: absolute; left: 190px; top: 560px; width: 700px; border: 16px solid #0d0820; border-radius: 88px; overflow: hidden; background: #fff; box-shadow: 0 60px 120px #0007; }
     .phone img, .wide img { display: block; width: 100%; }
     .wide { position: absolute; left: 70px; top: 600px; width: 940px; border-radius: 28px; overflow: hidden; border-top: 44px solid #ece8fb; background: #fff; box-shadow: 0 50px 100px #0006; }
@@ -52,11 +52,12 @@
     };
     const heading = (parent, text) => {
         const h1 = make(parent, '', '', 'h1');
-        text.split(' ').forEach((word, i) => { if (i) h1.append(' '); make(h1, '', word, 'span'); });
+        text.split(/( |\n)/).forEach((word) => { if (word === '\n') h1.append(document.createElement('br')); else if (word === ' ') h1.append(word); else make(h1, '', word, 'span'); });
         return (t, from, to = 1e9) => {
             const gone = part(t, to - 0.15, 0.15);
+            const words = h1.querySelectorAll('span');
             h1.style.visibility = t >= from && t < to ? 'visible' : 'hidden';
-            [...h1.children].forEach((word, i) => {
+            words.forEach((word, i) => {
                 // The very first words are there from frame 0: nobody waits for an animation.
                 const k = from === 0 ? 1 : clamp((t - from - i * 0.06) / 0.3);
                 word.style.transform = `translateY(${mix(70, 0, back(k))}px) scale(${mix(0.7, 1, back(k))})`;

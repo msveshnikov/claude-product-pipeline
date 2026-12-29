@@ -66,5 +66,5 @@ run('bun', 'ops/monitoring/alerts.mjs');
 if (!options.quick) run('bun', 'install');
 if (spawnSync('bun', ['tools/icons.mjs'], { cwd: target, stdio: 'inherit' }).status) console.log('NOTE: the icons were not made (is Chrome installed?). Run "bun tools/icons.mjs" before building the app.');
 if (!existsSync(join(target, '.git'))) run('git', 'init', '-q', '-b', 'main');
-run('git', 'add', '--chmod=+x', ...['ops/setup.sh', 'ops/bootstrap.sh', 'ops/init-app.sh', 'ops/monitoring/setup.sh', 'android/gradlew', 'android/make-key.sh', ...readdirSync(join(target, 'ops/server')).filter((file) => file.endsWith('.sh')).map((file) => `ops/server/${file}`)].filter((file) => existsSync(join(target, file))));
+run('git', 'add', '--chmod=+x', ...['ops/setup.sh', 'ops/bootstrap.sh', 'ops/init-app.sh', 'ops/monitoring/setup.sh', 'ops/android-key.sh', 'android/gradlew', 'android/make-key.sh', ...readdirSync(join(target, 'ops/server')).filter((file) => file.endsWith('.sh')).map((file) => `ops/server/${file}`)].filter((file) => existsSync(join(target, file))));
 console.log(`\n${name} is in ${target}. Start: bun run server, bun run dev`);

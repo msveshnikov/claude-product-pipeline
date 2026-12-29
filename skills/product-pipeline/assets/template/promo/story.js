@@ -1,6 +1,6 @@
 // THE VIDEO: what is shown and when. Times are in seconds; with 120 beats a minute a cut on every full or half second is on the beat.
 // Rules that work: the question or the surprise is on screen in the very first frame; one thought per scene; a change every 2-4 seconds;
-// real screens of the product; the name and the address at the end. See references/08-promo.md of the skill.
+// "\n" in a title starts a new line; real screens of the product; the name and the address at the end. See references/08-promo.md of the skill.
 export default {
     length: 40,
     bpm: 120,
@@ -19,6 +19,6 @@ export default {
         { kind: 'list', from: 21, title: 'Works for anything', items: ['🧾 Receipts', '🎁 Gift ideas', '🔧 Repairs', '🍝 Recipes', '📚 Books'] },
         { kind: 'duo', from: 26, title: 'Phone and web, one list', image: 'app-home.png', wide: 'web-home.png' },
         { kind: 'phone', from: 31, title: 'At night it is dark', image: 'app-dark.png' },
-        { kind: 'end', from: 35, title: 'Say it. Snap it. Done.', small: 'Free to start' }
+        { kind: 'end', from: 35, title: 'Say it.\nSnap it. Done.', small: 'Free to start' }
     ]
 };

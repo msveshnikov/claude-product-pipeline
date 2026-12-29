@@ -47,8 +47,9 @@ say "keys"
 sudo $home/set-secret.sh 'SMTP_PASSWORD=a$b c"d' GA_ID=G-TEST
 echo '{"client_email":"x"}' | sudo $home/set-secret.sh --file GOOGLE_PLAY_KEY 
 sudo $home/set-secret.sh --list
-[[ $(sudo docker compose --project-directory $home --env-file $home/.release -f $home/docker-compose.yml exec -T app printenv SMTP_PASSWORD) == 'a$b c"d' ]]
-[[ $(sudo stat -c '%U %a' $home/.env) == 'deploy 600' ]]
+same() { echo "got: $1"; [[ $1 == "$2" ]] || { echo "expected: $2"; exit 1; }; }
+same "$(docker exec tidy-app-1 printenv SMTP_PASSWORD)" 'a$b c"d'
+same "$(sudo stat -c '%U %a' $home/.env)" 'deploy 600'
 curl -fsS http://127.0.0.1:8100/api/config | grep G-TEST
 
 say "backup and restore"
