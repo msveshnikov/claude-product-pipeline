@@ -67,8 +67,8 @@ import androidx.compose.runtime.staticCompositionLocalOf
 
 val LANGUAGES = linkedMapOf(${codes.map((code) => `${kotlin(code)} to ${kotlin(languages[code])}`).join(', ')})
 
-class Strings(val language: String) {
-    private val index = LANGUAGES.keys.indexOf(language).coerceAtLeast(0)
+class Strings(code: String) {
+    private val index = LANGUAGES.keys.indexOf(code).coerceAtLeast(0)
     private fun s(vararg texts: String) = texts[index]
 
 ${Object.entries(strings).map(([key, texts]) => `    val ${key} = s(${texts.map(kotlin).join(', ')})`).join('\n')}

@@ -50,11 +50,27 @@ jobs:
             - uses: gradle/actions/setup-gradle@v6
             - run: bash make-key.sh && ./gradlew :app:testDebugUnitTest :app:assembleDebug :app:bundleRelease :app:assembleRelease
               working-directory: /tmp/sample/android
+            - run: $(ls -d $ANDROID_HOME/build-tools/* | tail -1)/apksigner verify --print-certs /tmp/sample/android/app/build/outputs/apk/release/app-release.apk
+            - uses: actions/upload-artifact@v7
+              with: { name: apk, path: /tmp/sample/android/app/build/outputs/apk }
+
+    pictures:
+        # Screens of the app, pictures for the store, the promo video
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+            - uses: oven-sh/setup-bun@v2
+              with: { bun-version: 1.2.21 }
+            - run: ${{ env.NEW }}
+            - uses: actions/setup-java@v6
+              with: { distribution: temurin, java-version: 17 }
+            - uses: gradle/actions/setup-gradle@v6
             - run: ./gradlew :preview:shots
               working-directory: /tmp/sample/android
-            - run: sudo apt-get install -yq ffmpeg >/dev/null && bun run build && bun store/graphics.mjs && bun promo/render.mjs sheet && bun promo/render.mjs video
+            - run: sudo apt-get install -yq ffmpeg >/dev/null
+            - run: bun run build && bun store/graphics.mjs && bun promo/render.mjs sheet && bun promo/render.mjs video
               working-directory: /tmp/sample
-            - run: ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate:format=duration -of compact promo/out/story.mp4
+            - run: ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate:format=duration -of compact promo/out/story.mp4 && ffmpeg -hide_banner -i promo/out/story.mp4 -af ebur128 -f null - 2>&1 | tail -12
               working-directory: /tmp/sample
             - uses: actions/upload-artifact@v7
               if: always()
