@@ -53,7 +53,8 @@ textarea { resize: vertical; }
 .item[data-done='true'] b { text-decoration: line-through; color: var(--muted); }
 .wait { align-items: center; animation: pulse 1.2s infinite alternate; }
 .composer { position: sticky; bottom: 12px; display: flex; gap: 8px; align-items: center; padding: 8px; border-radius: 99px; background: var(--card); box-shadow: 0 8px 40px rgb(42 20 144 / 0.22); }
-.composer input { border: 0; background: none; min-width: 0; outline: 0; }
+.composer input { border: 0; background: none; min-width: 0; outline: 0; padding: 13px 6px; }
+.composer .button { padding: 13px 20px; }
 .composer > button:not(.button) { font-size: 24px; min-width: 48px; min-height: 48px; }
 dialog { margin: auto; width: min(480px, calc(100% - 32px)); border: 0; color: inherit; }
 dialog::backdrop { background: rgb(17 13 29 / 0.6); }

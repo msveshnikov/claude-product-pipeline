@@ -67,7 +67,10 @@ jobs:
             - uses: gradle/actions/setup-gradle@v6
             - run: ./gradlew :preview:shots
               working-directory: /tmp/sample/android
-            - run: sudo apt-get install -yq ffmpeg >/dev/null
+            - uses: actions/upload-artifact@v7
+              with: { name: screens, path: /tmp/sample/android/shots }
+            - run: sudo rm -f /var/lib/man-db/auto-update && sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends ffmpeg fonts-noto-color-emoji
+              timeout-minutes: 4
             - run: bun run build && bun store/graphics.mjs && bun promo/render.mjs sheet && bun promo/render.mjs video
               working-directory: /tmp/sample
             - run: ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate:format=duration -of compact promo/out/story.mp4 && ffmpeg -hide_banner -i promo/out/story.mp4 -af ebur128 -f null - 2>&1 | tail -12
