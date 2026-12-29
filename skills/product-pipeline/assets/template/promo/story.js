@@ -15,7 +15,7 @@ export default {
         { kind: 'count', from: 3, title: 'You write down only some of them', to: 7, unit: 'forgotten things' },
         { kind: 'hook', from: 6, title: 'Forms are boring.', then: { at: 7.5, title: 'So just say it.' } },
         { kind: 'type', from: 9, title: 'One line is enough', text: 'dentist on friday at 3, bring the x-ray', result: { emoji: '🦷', title: 'Dentist, Friday 15:00', note: 'Bring the X-ray', tags: '#health' } },
-        { kind: 'phone', from: 16, title: 'It is already on your phone', image: 'app-home.png', tap: [540, 700] },
+        { kind: 'phone', from: 16, title: 'It is already on your phone', image: 'app-home.png', tap: [540, 930] },
         { kind: 'list', from: 21, title: 'Works for anything', items: ['🧾 Receipts', '🎁 Gift ideas', '🔧 Repairs', '🍝 Recipes', '📚 Books'] },
         { kind: 'duo', from: 26, title: 'Phone and web, one list', image: 'app-home.png', wide: 'web-home.png' },
         { kind: 'phone', from: 31, title: 'At night it is dark', image: 'app-dark.png' },
