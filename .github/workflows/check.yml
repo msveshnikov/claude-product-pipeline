@@ -71,7 +71,7 @@ jobs:
               with: { name: screens, path: /tmp/sample/android/shots }
             - run: sudo rm -f /var/lib/man-db/auto-update && sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends ffmpeg fonts-noto-color-emoji
               timeout-minutes: 4
-            - run: bun run build && bun store/graphics.mjs && bun promo/render.mjs sheet && bun -e 'const s = (await import("./promo/story.js")).default; await Bun.write("promo/short.js", "export default " + JSON.stringify({ ...s, length: 6, scenes: [s.scenes[0], { ...s.scenes[4], from: 1 }, { ...s.scenes[8], from: 4 }] }))' && bun promo/render.mjs video --story short.js
+            - run: bun run build && bun store/graphics.mjs && bun promo/render.mjs sheet && bun "$GITHUB_WORKSPACE/.github/short-story.mjs" && bun promo/render.mjs video --story short.js
               working-directory: /tmp/sample
             - run: ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate:format=duration -of compact promo/out/short.mp4 && ffmpeg -hide_banner -i promo/out/short.mp4 -af ebur128 -f null - 2>&1 | tail -12
               working-directory: /tmp/sample
