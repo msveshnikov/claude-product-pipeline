@@ -1,0 +1,24 @@
+// THE VIDEO: what is shown and when. Times are in seconds; with 120 beats a minute a cut on every full or half second is on the beat.
+// Rules that work: the question or the surprise is on screen in the very first frame; one thought per scene; a change every 2-4 seconds;
+// real screens of the product; the name and the address at the end. See references/08-promo.md of the skill.
+export default {
+    length: 40,
+    bpm: 120,
+    colors: ['#2A1490', '#5B3DF5', '#FF8A6B'],
+    name: '__APP_NAME__',
+    url: '__DOMAIN__',
+    // voice: [{ at: 0.1, file: 'voice/01.mp3' }], music: 'music.mp3'  (in promo/src; without music a simple beat is made)
+    voice: [],
+    music: null,
+    scenes: [
+        { kind: 'hook', from: 0, title: 'How many things did you forget this week?' },
+        { kind: 'count', from: 3, title: 'You write down only some of them', to: 7, unit: 'forgotten things' },
+        { kind: 'hook', from: 6, title: 'Forms are boring.', then: { at: 7.5, title: 'So just say it.' } },
+        { kind: 'type', from: 9, title: 'One line is enough', text: 'dentist on friday at 3, bring the x-ray', result: { emoji: '🦷', title: 'Dentist, Friday 15:00', note: 'Bring the X-ray', tags: '#health' } },
+        { kind: 'phone', from: 16, title: 'It is already on your phone', image: 'app-home.png', tap: [540, 700] },
+        { kind: 'list', from: 21, title: 'Works for anything', items: ['🧾 Receipts', '🎁 Gift ideas', '🔧 Repairs', '🍝 Recipes', '📚 Books'] },
+        { kind: 'duo', from: 26, title: 'Phone and web, one list', image: 'app-home.png', wide: 'web-home.png' },
+        { kind: 'phone', from: 31, title: 'At night it is dark', image: 'app-dark.png' },
+        { kind: 'end', from: 35, title: 'Say it. Snap it. Done.', small: 'Free to start' }
+    ]
+};

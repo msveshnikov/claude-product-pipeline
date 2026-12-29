@@ -1,0 +1,3 @@
+apiVersion: 1
+providers:
+    - { name: apps, type: file, allowUiUpdates: false, updateIntervalSeconds: 30, options: { path: /dashboards } }

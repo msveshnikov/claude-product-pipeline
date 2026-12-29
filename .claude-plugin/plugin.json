@@ -1,0 +1,10 @@
+{
+    "name": "product-pipeline",
+    "version": "1.0.0",
+    "description": "From an idea to a running product: website and native Android app with one account, payments, AI, MongoDB, deploy to any VPS, monitoring, Google Play and promo videos",
+    "author": { "name": "Max Sveshnikov" },
+    "homepage": "https://github.com/msveshnikov/claude-product-pipeline",
+    "repository": "https://github.com/msveshnikov/claude-product-pipeline",
+    "license": "MIT",
+    "keywords": ["saas", "android", "kotlin", "compose", "react", "mongodb", "stripe", "vps", "docker", "github-actions", "grafana", "google-play", "marketing", "shorts"]
+}

@@ -1,0 +1,8 @@
+{
+    "name": "claude-product-pipeline",
+    "owner": { "name": "Max Sveshnikov" },
+    "metadata": { "description": "One skill that takes a product from an idea to users: site, Android app, payments, deploy, monitoring, store, promo videos" },
+    "plugins": [
+        { "name": "product-pipeline", "source": "./", "description": "From an idea to a running product: website and native Android app with one account, payments, AI, MongoDB, deploy to any VPS, monitoring, Google Play and promo videos" }
+    ]
+}

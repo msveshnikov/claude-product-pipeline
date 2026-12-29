@@ -1,0 +1,46 @@
+name: __SLUG__
+# APP_IMAGE and APP_TAG come from .release, written by deploy.sh. Keys live in .env and reach the app through env_file,
+# not through ${...}: variables of the server itself would silently win over .env.
+services:
+    app:
+        image: ${APP_IMAGE}:${APP_TAG}
+        env_file: [{ path: .env, format: raw }] # raw: a "$" in a password stays a "$"
+        environment:
+            NODE_ENV: production
+            APP_VERSION: ${APP_TAG}
+            SITE_URL: https://__DOMAIN__
+            MONGODB_URI: mongodb://mongo:27017/__SLUG__
+        # Only for nginx on this machine. Docker opens ports past the firewall, so never write "3000:3000" here.
+        ports: ['127.0.0.1:__PORT__:3000']
+        networks:
+            default:
+            monitoring:
+                aliases: [__SLUG__]
+        depends_on:
+            mongo: { condition: service_healthy }
+        healthcheck:
+            test: ['CMD', 'bun', '-e', "fetch('http://127.0.0.1:3000/api/health').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+            interval: 5s
+            timeout: 5s
+            retries: 12
+        security_opt: ['no-new-privileges:true']
+        restart: unless-stopped
+
+    mongo:
+        # Pinned: a new major version refuses data files of an old one. Upgrade one major version at a time.
+        image: mongo:8.0
+        command: --quiet --wiredTigerCacheSizeGB 0.5
+        volumes: ['mongo:/data/db']
+        healthcheck:
+            test: ['CMD', 'mongosh', '--quiet', '--eval', 'db.adminCommand("ping").ok']
+            interval: 5s
+            timeout: 10s
+            retries: 20
+        restart: unless-stopped
+
+networks:
+    monitoring:
+        external: true # Created by ops/bootstrap.sh; Prometheus of the monitoring project reads /metrics here
+
+volumes:
+    mongo:

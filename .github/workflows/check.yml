@@ -1,0 +1,61 @@
+# Makes a product from the template and tries everything that can be tried without a real server, domain or store.
+name: Check
+on:
+    push: { branches: [main] }
+    pull_request:
+    workflow_dispatch:
+permissions: { contents: read }
+env:
+    NEW: bun skills/product-pipeline/scripts/new-product.mjs /tmp/sample --name "Tidy Up" --slug tidy --domain tidy.example.com --package com.example.tidy --repo example/tidy
+jobs:
+    web:
+        runs-on: ubuntu-latest
+        services:
+            mongo: { image: 'mongo:8.0', ports: ['27017:27017'] }
+        steps:
+            - uses: actions/checkout@v7
+            - uses: oven-sh/setup-bun@v2
+              with: { bun-version: 1.2.21 }
+            - run: ${{ env.NEW }}
+            - run: shellcheck -S warning $(find ops android -name '*.sh')
+              working-directory: /tmp/sample
+            - run: bun shared/build.mjs check && bun store/check.mjs
+              working-directory: /tmp/sample
+            - run: bun run test
+              working-directory: /tmp/sample
+            - run: bun run build
+              working-directory: /tmp/sample
+            - name: No placeholder is left
+              run: "! grep -rnIE '__[A-Z]+(_[A-Z]+)*__' /tmp/sample --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=dist"
+
+    server:
+        # The whole way to production on a machine that is as empty as a new VPS: bootstrap, init-app, deploy, rollback, backup, monitoring.
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+            - uses: oven-sh/setup-bun@v2
+              with: { bun-version: 1.2.21 }
+            - run: ${{ env.NEW }}
+            - run: bash .github/server-test.sh /tmp/sample
+
+    android:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+            - uses: oven-sh/setup-bun@v2
+              with: { bun-version: 1.2.21 }
+            - run: ${{ env.NEW }}
+            - uses: actions/setup-java@v6
+              with: { distribution: temurin, java-version: 17 }
+            - uses: gradle/actions/setup-gradle@v6
+            - run: bash make-key.sh && ./gradlew :app:testDebugUnitTest :app:assembleDebug :app:bundleRelease :app:assembleRelease
+              working-directory: /tmp/sample/android
+            - run: ./gradlew :preview:shots
+              working-directory: /tmp/sample/android
+            - run: sudo apt-get install -yq ffmpeg >/dev/null && bun run build && bun store/graphics.mjs && bun promo/render.mjs sheet && bun promo/render.mjs video
+              working-directory: /tmp/sample
+            - run: ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate:format=duration -of compact promo/out/story.mp4
+              working-directory: /tmp/sample
+            - uses: actions/upload-artifact@v7
+              if: always()
+              with: { name: pictures, path: "/tmp/sample/android/shots\n/tmp/sample/store/out\n/tmp/sample/public\n/tmp/sample/promo/out" }

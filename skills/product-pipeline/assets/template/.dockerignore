@@ -1,0 +1,11 @@
+node_modules
+.git
+.github
+.env*
+dist
+android
+ops
+promo
+store
+docs
+*.md

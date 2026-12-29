@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.jks
+*.p12
+keystore.properties
+local.properties
+.gradle/
+build/
+.kotlin/
+android/shots/
+promo/out/
+store/out/
+*.log
+.DS_Store

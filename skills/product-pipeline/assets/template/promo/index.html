@@ -1,0 +1,179 @@
+<!doctype html>
+<html>
+<meta charset="utf-8" />
+<title>Promo</title>
+<style>
+    @font-face { font-family: Display; src: url(/font/unbounded.ttf); font-weight: 200 900; }
+    @font-face { font-family: Body; src: url(/font/onest.ttf); font-weight: 100 900; }
+    * { box-sizing: border-box; margin: 0; }
+    body { background: #111; overflow: hidden; }
+    #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: Body; color: #1b1530; transform-origin: 0 0; }
+    .scene { position: absolute; inset: 0; overflow: hidden; visibility: hidden; }
+    /* The bottom 400 px and the right 130 px are covered by buttons and captions of TikTok, Shorts and Reels. */
+    h1 { position: absolute; left: 70px; right: 70px; top: 230px; font: 800 92px/1.16 Display; letter-spacing: -2px; color: #fff; text-align: center; text-wrap: balance; }
+    h1 span { display: inline-block; white-space: pre; }
+    .middle h1 { top: 620px; font-size: 112px; }
+    .phone { position: absolute; left: 190px; top: 560px; width: 700px; border: 16px solid #0d0820; border-radius: 88px; overflow: hidden; background: #fff; box-shadow: 0 60px 120px #0007; }
+    .phone img, .wide img { display: block; width: 100%; }
+    .wide { position: absolute; left: 70px; top: 600px; width: 940px; border-radius: 28px; overflow: hidden; border-top: 44px solid #ece8fb; background: #fff; box-shadow: 0 50px 100px #0006; }
+    .card { position: absolute; left: 90px; right: 90px; background: #fff; border-radius: 52px; box-shadow: 0 30px 80px #0005; }
+    .field { top: 640px; min-height: 250px; padding: 54px 60px; font: 600 62px/1.3 Body; }
+    .field i { display: inline-block; width: 6px; height: 64px; background: #5b3df5; vertical-align: -12px; }
+    .result { top: 980px; padding: 48px; display: flex; gap: 40px; align-items: center; }
+    .result b { display: block; font: 700 50px/1.2 Display; }
+    .result p { font: 500 46px/1.35 Body; color: #675f80; margin-top: 10px; }
+    .result em { font: 700 42px Body; color: #5b3df5; }
+    .emoji { font-size: 130px; line-height: 1; }
+    .number { position: absolute; left: 0; right: 0; top: 720px; text-align: center; color: #fff; font: 800 420px/1 Display; letter-spacing: -18px; }
+    .number small { display: block; font: 600 60px Body; letter-spacing: 0; margin-top: 20px; }
+    .chip { position: absolute; left: 130px; right: 130px; padding: 36px 48px; border-radius: 99px; background: #fff; font: 700 60px/1 Body; box-shadow: 0 20px 50px #0004; }
+    .tap { position: absolute; width: 150px; height: 150px; margin: -75px; border-radius: 50%; background: #fff9; border: 6px solid #fff; }
+    .logo { position: absolute; left: 340px; top: 400px; width: 400px; }
+    .pill { position: absolute; left: 50%; top: 1200px; padding: 34px 64px; border-radius: 99px; background: #fff; color: #2a1490; font: 800 64px/1 Display; white-space: nowrap; box-shadow: 0 24px 60px #0006; }
+    .small { position: absolute; left: 0; right: 0; top: 1390px; text-align: center; color: #fff; font: 600 50px Body; }
+    #flash { position: absolute; inset: 0; background: #fff; }
+</style>
+<div id="stage"><div id="scenes"></div><div id="flash"></div></div>
+<script type="module">
+    // seek(t) draws the moment t and nothing else depends on time: the same moment always gives the same picture.
+    const story = (await import(`/story/${new URLSearchParams(location.search).get('story') || 'story.js'}`)).default;
+    const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+    const mix = (a, b, k) => a + (b - a) * k;
+    const out = (x) => 1 - (1 - x) ** 3;
+    const back = (x) => 1 + 2.7 * (x - 1) ** 3 + 1.7 * (x - 1) ** 2;
+    const part = (t, from, length, curve = out) => curve(clamp((t - from) / length));
+    const make = (parent, name, content = '', tag = 'div') => {
+        const element = document.createElement(tag);
+        element.className = name;
+        if (/^img:/.test(content)) element.innerHTML = `<img src="/src/${content.slice(4)}">`;
+        else element.textContent = content;
+        parent.append(element);
+        return element;
+    };
+    const heading = (parent, text) => {
+        const h1 = make(parent, '', '', 'h1');
+        text.split(' ').forEach((word, i) => { if (i) h1.append(' '); make(h1, '', word, 'span'); });
+        return (t, from, to = 1e9) => {
+            const gone = part(t, to - 0.15, 0.15);
+            h1.style.visibility = t >= from && t < to ? 'visible' : 'hidden';
+            [...h1.children].forEach((word, i) => {
+                // The very first words are there from frame 0: nobody waits for an animation.
+                const k = from === 0 ? 1 : clamp((t - from - i * 0.06) / 0.3);
+                word.style.transform = `translateY(${mix(70, 0, back(k))}px) scale(${mix(0.7, 1, back(k))})`;
+                word.style.opacity = clamp(k * 3) * (1 - gone);
+            });
+        };
+    };
+    const pop = (element, t, from, extra = '') => {
+        const k = clamp((t - from) / 0.35);
+        element.style.opacity = clamp(k * 4);
+        element.style.transform = `translateY(${mix(160, 0, back(k))}px) scale(${mix(0.8, 1, back(k))}) ${extra}`;
+    };
+    // Each kind builds its elements and returns a function that places them at the moment t. New kinds go here.
+    const KINDS = {
+        hook(box, s) {
+            box.classList.add('middle');
+            const first = heading(box, s.title);
+            const second = s.then && heading(box, s.then.title);
+            const big = [...box.querySelectorAll('h1')];
+            return (t) => { first(t, s.from, s.then?.at); second?.(t, s.then.at); big.forEach((h) => (h.style.scale = mix(1, 1.07, (t - s.from) / (s.to - s.from)))); };
+        },
+        count(box, s) {
+            const title = heading(box, s.title);
+            const number = make(box, 'number', '0');
+            const unit = document.createElement('small');
+            unit.textContent = s.unit;
+            return (t) => { title(t, s.from); number.textContent = Math.round(s.to_ * part(t, s.from + 0.4, 1.4)).toLocaleString('en').replace(/,/g, ' '); number.append(unit); pop(number, t, s.from + 0.3); };
+        },
+        type(box, s) {
+            const title = heading(box, s.title);
+            const field = make(box, 'card field');
+            const card = make(box, 'card result');
+            make(card, 'emoji', s.result.emoji);
+            const text = make(card, '');
+            make(text, '', s.result.title, 'b'); make(text, '', s.result.note, 'p'); make(text, '', s.result.tags || '', 'em');
+            const typing = Math.min(3, (s.to - s.from) * 0.45);
+            return (t) => {
+                title(t, s.from); pop(field, t, s.from + 0.2);
+                field.textContent = s.text.slice(0, Math.floor(s.text.length * clamp((t - s.from - 0.6) / typing)));
+                if (Math.floor(t * 2.5) % 2 === 0) field.append(document.createElement('i'));
+                pop(card, t, s.from + 0.6 + typing + 0.4);
+            };
+        },
+        phone(box, s) {
+            const title = heading(box, s.title);
+            const phone = make(box, 'phone', `img:${s.image}`);
+            const tap = s.tap && make(box, 'tap');
+            if (tap) Object.assign(tap.style, { left: `${s.tap[0]}px`, top: `${s.tap[1]}px` });
+            return (t) => {
+                const k = (t - s.from) / (s.to - s.from);
+                title(t, s.from); pop(phone, t, s.from + 0.1, `rotate(${mix(-3, 2, k)}deg) scale(${mix(1, 1.05, k)})`);
+                if (tap) { const p = clamp((t - s.from - 1.4) / 0.5); tap.style.opacity = p > 0 ? 1 - p : 0; tap.style.transform = `scale(${mix(0.4, 1.8, p)})`; }
+            };
+        },
+        duo(box, s) {
+            const title = heading(box, s.title);
+            const wide = make(box, 'wide', `img:${s.wide}`);
+            const phone = make(box, 'phone', `img:${s.image}`);
+            Object.assign(phone.style, { left: '520px', top: '800px', width: '440px', borderWidth: '12px', borderRadius: '60px' });
+            return (t) => { title(t, s.from); pop(wide, t, s.from + 0.2, 'rotate(-2deg)'); pop(phone, t, s.from + 0.9, 'rotate(4deg)'); };
+        },
+        list(box, s) {
+            const title = heading(box, s.title);
+            const chips = s.items.map((item, i) => { const chip = make(box, 'chip', item); chip.style.top = `${600 + i * 170}px`; return chip; });
+            return (t) => { title(t, s.from); chips.forEach((chip, i) => pop(chip, t, s.from + 0.5 + i * 0.5)); };
+        },
+        end(box, s) {
+            const logo = make(box, 'logo');
+            logo.innerHTML = '<img src="/icon.svg" width="400">';
+            const title = heading(box, s.title);
+            box.querySelector('h1').style.top = '870px';
+            const pill = make(box, 'pill', story.url);
+            const small = make(box, 'small', s.small || '');
+            return (t) => {
+                pop(logo, t, s.from); title(t, s.from + 0.3); pop(small, t, s.from + 1.2);
+                const k = clamp((t - s.from - 0.8) / 0.35);
+                pill.style.opacity = clamp(k * 4);
+                pill.style.transform = `translateX(-50%) scale(${mix(0.6, 1, back(k)) * (1 + 0.03 * Math.max(0, Math.cos((t * story.bpm * Math.PI) / 60)))})`;
+                if (pill.offsetWidth > 960) pill.style.fontSize = `${(64 * 960) / pill.offsetWidth}px`;
+            };
+        }
+    };
+    const scenes = story.scenes.map((source, i) => {
+        // In "count" the field "to" is the number; the end of a scene is the start of the next one.
+        const s = { ...source, to_: source.to, to: story.scenes[i + 1]?.from ?? story.length };
+        const box = make(document.getElementById('scenes'), 'scene');
+        const [a, b, c] = s.colors || story.colors;
+        const place = make(box, '');
+        Object.assign(place.style, { position: 'absolute', inset: '-10%' });
+        if (s.back) box.style.background = `center / cover url(/src/${s.back})`;
+        const draw = KINDS[s.kind](box, s);
+        return { ...s, draw: (t) => {
+            box.style.visibility = t >= s.from && t < s.to ? 'visible' : 'hidden';
+            if (box.style.visibility === 'hidden') return;
+            const k = (t - s.from) / (s.to - s.from);
+            place.style.background = s.back ? 'linear-gradient(#0009, #0002 45%, #0006)' : `radial-gradient(circle at ${mix(20, 80, k)}% ${mix(90, 70, k)}%, ${c}, transparent 55%), linear-gradient(${150 + i * 25 + k * 20}deg, ${a}, ${b})`;
+            draw(t);
+        } };
+    });
+    const flash = document.getElementById('flash');
+    window.seek = (t) => {
+        scenes.forEach((scene) => scene.draw(t));
+        const cut = scenes.findLast((scene) => scene.from <= t).from;
+        flash.style.opacity = cut ? 0.55 * (1 - part(t, cut, 0.18)) : 0;
+    };
+    await Promise.all(['800 90px Display', '700 50px Display', '600 50px Body'].map((font) => document.fonts.load(font)));
+    const missing = [...document.images].filter((image) => image.complete && !image.naturalWidth);
+    window.problems = missing.map((image) => `no picture ${new URL(image.src).pathname}`);
+    window.length = story.length;
+    seek(0);
+    window.ready = true;
+    if (!new URLSearchParams(location.search).has('render')) {
+        // Preview in a browser: fits the window, a click starts it from the beginning.
+        const stage = document.getElementById('stage');
+        const start = () => { const zero = performance.now(); const step = () => { const t = (performance.now() - zero) / 1000; if (t < story.length) { seek(t); requestAnimationFrame(step); } }; step(); };
+        stage.style.transform = `scale(${innerHeight / 1920})`;
+        onclick = start; start();
+    }
+</script>
+</html>

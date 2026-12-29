@@ -1,0 +1,56 @@
+name: monitoring
+# One for all apps on the server, in /opt/apps/monitoring. Nothing here is reachable from the internet:
+# open Grafana through ssh -L 3001:127.0.0.1:3001 SERVER, then http://localhost:3001
+services:
+    grafana:
+        image: grafana/grafana:13.4.1
+        env_file: [{ path: .env, format: raw }]
+        environment:
+            GF_ANALYTICS_REPORTING_ENABLED: 'false'
+            GF_USERS_ALLOW_SIGN_UP: 'false'
+        ports: ['127.0.0.1:3001:3000']
+        volumes:
+            - grafana:/var/lib/grafana
+            - ./grafana/provisioning:/etc/grafana/provisioning:ro
+            - ./dashboards:/dashboards:ro
+        restart: unless-stopped
+    prometheus:
+        image: prom/prometheus:v3.17.0
+        command: [--config.file=/etc/prometheus/prometheus.yml, --storage.tsdb.retention.time=60d, --storage.tsdb.retention.size=3GB]
+        volumes:
+            - prometheus:/prometheus
+            - ./prometheus:/etc/prometheus:ro
+            - ./targets:/targets:ro
+        networks: [default, monitoring]
+        restart: unless-stopped
+    node:
+        image: prom/node-exporter:v1.13.1
+        command: [--path.rootfs=/host, --collector.textfile.directory=/textfile]
+        pid: host
+        volumes:
+            - /:/host:ro,rslave
+            - /var/lib/node_exporter:/textfile:ro
+        restart: unless-stopped
+    loki:
+        image: grafana/loki:3.7.11
+        command: -config.file=/etc/loki/config.yml
+        volumes:
+            - loki:/loki
+            - ./loki:/etc/loki:ro
+        restart: unless-stopped
+    alloy:
+        image: grafana/alloy:v1.23.0
+        command: [run, /etc/alloy/config.alloy, --storage.path=/var/lib/alloy, --disable-reporting]
+        volumes:
+            - alloy:/var/lib/alloy
+            - ./alloy:/etc/alloy:ro
+            - /var/run/docker.sock:/var/run/docker.sock:ro
+        restart: unless-stopped
+networks:
+    monitoring:
+        external: true
+volumes:
+    grafana:
+    prometheus:
+    loki:
+    alloy:

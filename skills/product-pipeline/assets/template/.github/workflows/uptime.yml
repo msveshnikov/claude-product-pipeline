@@ -1,0 +1,13 @@
+# A server that is down cannot say so. GitHub looks once an hour and writes an email to the owner when this fails.
+name: Uptime
+on:
+    schedule: [{ cron: '23 * * * *' }]
+    workflow_dispatch:
+permissions: {}
+jobs:
+    look:
+        runs-on: ubuntu-latest
+        steps:
+            - run: curl -fsS --max-time 20 --retry 4 --retry-delay 30 --retry-all-errors https://__DOMAIN__/api/health
+            - name: The certificate is good for two more weeks
+              run: echo | openssl s_client -connect __DOMAIN__:443 -servername __DOMAIN__ 2>/dev/null | openssl x509 -noout -checkend 1209600
